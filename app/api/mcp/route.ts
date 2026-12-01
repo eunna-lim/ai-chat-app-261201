@@ -1,6 +1,7 @@
 import { connection } from "next/server"
 import { isHeaderName, sanitizeServer } from "@/lib/mcp/config"
 import {
+  MCP_AUTH_MESSAGE,
   MCP_CONNECT_MESSAGE,
   MCP_INVALID_MESSAGE,
   MCP_NOT_CONNECTED_MESSAGE,
@@ -9,6 +10,7 @@ import {
 } from "@/lib/mcp/messages"
 import { catalogMcp, connectMcp, connectedIds, disconnectMcp, McpNotConnected, McpRequestError, testMcp } from "@/lib/mcp/session"
 import type { McpTestRequest } from "@/lib/mcp/types"
+import { requireUser } from "@/lib/supabase/server"
 
 export const maxDuration = 60
 
@@ -16,11 +18,13 @@ const MAX_BODY = 200_000
 
 export async function GET() {
   await connection()
+  if (!(await requireUser())) return mcpError(401, MCP_AUTH_MESSAGE)
   return Response.json({ ids: connectedIds() })
 }
 
 export async function POST(request: Request) {
   await connection()
+  if (!(await requireUser())) return mcpError(401, MCP_AUTH_MESSAGE)
   const length = Number(request.headers.get("content-length") ?? 0)
   if (length > MAX_BODY) return mcpError(400, MCP_INVALID_MESSAGE)
 

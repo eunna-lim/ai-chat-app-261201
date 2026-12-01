@@ -13,6 +13,8 @@ export const INVALID_REQUEST_MESSAGE = "메시지 형식이 올바르지 않습�
 
 export const QUOTA_MESSAGE = "모델 사용 한도에 도달했습니다. 잠시 후 다시 시도해 주세요."
 
+export const AUTH_REQUIRED_MESSAGE = "로그인이 필요합니다. 다시 로그인해 주세요."
+
 const KNOWN_MESSAGES = new Set([
   STREAM_ERROR_MESSAGE,
   EMPTY_RESPONSE_MESSAGE,
@@ -20,6 +22,7 @@ const KNOWN_MESSAGES = new Set([
   CONFIG_ERROR_MESSAGE,
   INVALID_REQUEST_MESSAGE,
   QUOTA_MESSAGE,
+  AUTH_REQUIRED_MESSAGE,
 ])
 
 const QUOTA_TIMED =

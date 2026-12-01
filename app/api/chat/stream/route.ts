@@ -1,5 +1,6 @@
 import {
   acceptChatError,
+  AUTH_REQUIRED_MESSAGE,
   BLOCKED_MESSAGE,
   CONFIG_ERROR_MESSAGE,
   INVALID_REQUEST_MESSAGE,
@@ -11,10 +12,13 @@ import { parseChatRequest } from "@/lib/chat/request"
 import { toGeminiContents } from "@/lib/gemini/contents"
 import { readGeminiEnv } from "@/lib/gemini/config"
 import { BlockedError, QuotaError } from "@/lib/gemini/errors"
+import { requireUser } from "@/lib/supabase/server"
 
 export const maxDuration = 60
 
 export async function POST(request: Request) {
+  if (!(await requireUser())) return jsonError(401, "auth_required", AUTH_REQUIRED_MESSAGE)
+
   let body: unknown
   try {
     body = await request.json()

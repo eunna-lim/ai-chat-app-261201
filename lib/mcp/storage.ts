@@ -1,6 +1,7 @@
 import { sanitizeServer } from "@/lib/mcp/config"
 import type { McpServerRecord } from "@/lib/mcp/types"
 import type { Json } from "@/lib/supabase/database.types"
+import { browserAccount } from "@/lib/supabase/account"
 import { browserSupabase } from "@/lib/supabase/client"
 
 export const MCP_STORAGE_KEY = "ai-chat:mcp-servers"
@@ -79,7 +80,7 @@ export async function loadRemoteClientState(): Promise<RemoteClientState | null>
   const supabase = browserSupabase()
   if (!supabase) return null
   const [stateResult, connectionResult] = await Promise.all([
-    supabase.from("app_state").select("selected_mcp_server_id").eq("id", "default").maybeSingle(),
+    supabase.from("user_state").select("selected_mcp_server_id").maybeSingle(),
     supabase.from("mcp_connections").select("server_id"),
   ])
   if (stateResult.error || connectionResult.error) return null
@@ -92,17 +93,21 @@ export async function loadRemoteClientState(): Promise<RemoteClientState | null>
 export async function saveRemoteClient(selectedId: string | null, connectedIds: string[]): Promise<boolean> {
   const supabase = browserSupabase()
   if (!supabase) return false
+  const account = await browserAccount()
+  if (!account) return false
   const selected = isUuid(selectedId) ? selectedId : null
   const connected = connectedIds.filter(isUuid)
-  const { error: stateError } = await supabase
-    .from("app_state")
-    .update({ selected_mcp_server_id: selected })
-    .eq("id", "default")
+  const { error: stateError } = await supabase.from("user_state").upsert(
+    { user_id: account.id, selected_mcp_server_id: selected },
+    { onConflict: "user_id" },
+  )
   if (stateError) return false
-  const { error: clearError } = await supabase.from("mcp_connections").delete().not("server_id", "is", null)
+  const { error: clearError } = await supabase.from("mcp_connections").delete().eq("user_id", account.id)
   if (clearError) return false
   if (connected.length === 0) return true
-  const { error: insertError } = await supabase.from("mcp_connections").insert(connected.map((server_id) => ({ server_id })))
+  const { error: insertError } = await supabase
+    .from("mcp_connections")
+    .insert(connected.map((server_id) => ({ user_id: account.id, server_id })))
   return !insertError
 }
 

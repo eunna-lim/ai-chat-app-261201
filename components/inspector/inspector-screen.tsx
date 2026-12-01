@@ -3,6 +3,7 @@
 import { Plus } from "lucide-react"
 import Link from "next/link"
 import { useState } from "react"
+import { AccountMenu } from "@/components/auth/account-menu"
 import { ConfigTransfer } from "@/components/inspector/config-transfer"
 import { ServerDetail } from "@/components/inspector/server-detail"
 import { ServerForm } from "@/components/inspector/server-form"
@@ -65,6 +66,7 @@ export function InspectorScreen() {
         <Link href="/" className={cn(buttonVariants({ variant: "outline", size: "sm" }))}>
           채팅
         </Link>
+        <AccountMenu />
       </header>
       <div className="flex min-h-0 flex-1 flex-col md:flex-row">
         <aside className="flex w-full shrink-0 flex-col border-b border-border md:w-80 md:border-r md:border-b-0">

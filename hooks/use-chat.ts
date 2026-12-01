@@ -21,6 +21,7 @@ import {
   createSession,
   limitSessions,
   removeMessageIfEmpty,
+  renameSessionTitle,
   replaceMessages,
   sessionsByRecent,
   upsertTool,
@@ -184,6 +185,10 @@ export function useChat() {
     updateChatStore((value) => ({ ...value, activeId: id }))
   }
 
+  function renameSession(id: string, title: string) {
+    updateChatStore((value) => renameSessionTitle(value, id, title))
+  }
+
   function removeSession(id: string) {
     const current = getChatStoreSnapshot()
     if (!current) return
@@ -211,6 +216,7 @@ export function useChat() {
     retry,
     newChat,
     selectSession,
+    renameSession,
     removeSession,
   }
 }

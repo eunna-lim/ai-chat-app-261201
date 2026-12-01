@@ -8,39 +8,6 @@ export type Database = {
   }
   public: {
     Tables: {
-      app_state: {
-        Row: {
-          active_session_id: string | null
-          id: string
-          selected_mcp_server_id: string | null
-        }
-        Insert: {
-          active_session_id?: string | null
-          id?: string
-          selected_mcp_server_id?: string | null
-        }
-        Update: {
-          active_session_id?: string | null
-          id?: string
-          selected_mcp_server_id?: string | null
-        }
-        Relationships: [
-          {
-            foreignKeyName: "app_state_active_session_id_fkey"
-            columns: ["active_session_id"]
-            isOneToOne: false
-            referencedRelation: "chat_sessions"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "app_state_selected_mcp_server_id_fkey"
-            columns: ["selected_mcp_server_id"]
-            isOneToOne: false
-            referencedRelation: "mcp_servers"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
       chat_messages: {
         Row: {
           content: string
@@ -78,16 +45,19 @@ export type Database = {
           id: string
           title: string
           updated_at: string
+          user_id: string
         }
         Insert: {
           id: string
           title: string
           updated_at: string
+          user_id: string
         }
         Update: {
           id?: string
           title?: string
           updated_at?: string
+          user_id?: string
         }
         Relationships: []
       }
@@ -135,18 +105,21 @@ export type Database = {
       mcp_connections: {
         Row: {
           server_id: string
+          user_id: string
         }
         Insert: {
           server_id: string
+          user_id: string
         }
         Update: {
           server_id?: string
+          user_id?: string
         }
         Relationships: [
           {
             foreignKeyName: "mcp_connections_server_id_fkey"
             columns: ["server_id"]
-            isOneToOne: true
+            isOneToOne: false
             referencedRelation: "mcp_servers"
             referencedColumns: ["id"]
           },
@@ -163,6 +136,7 @@ export type Database = {
           transport: string
           updated_at: string
           url: string
+          user_id: string
         }
         Insert: {
           args?: string[]
@@ -174,6 +148,7 @@ export type Database = {
           transport: string
           updated_at: string
           url?: string
+          user_id: string
         }
         Update: {
           args?: string[]
@@ -185,8 +160,42 @@ export type Database = {
           transport?: string
           updated_at?: string
           url?: string
+          user_id?: string
         }
         Relationships: []
+      }
+      user_state: {
+        Row: {
+          active_session_id: string | null
+          selected_mcp_server_id: string | null
+          user_id: string
+        }
+        Insert: {
+          active_session_id?: string | null
+          selected_mcp_server_id?: string | null
+          user_id: string
+        }
+        Update: {
+          active_session_id?: string | null
+          selected_mcp_server_id?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "user_state_active_session_id_fkey"
+            columns: ["active_session_id"]
+            isOneToOne: false
+            referencedRelation: "chat_sessions"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "user_state_selected_mcp_server_id_fkey"
+            columns: ["selected_mcp_server_id"]
+            isOneToOne: false
+            referencedRelation: "mcp_servers"
+            referencedColumns: ["id"]
+          },
+        ]
       }
     }
     Views: {

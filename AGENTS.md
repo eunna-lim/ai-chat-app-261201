@@ -18,7 +18,7 @@
 
 ### Immutable
 
-- LLM(Gemini)과 MCP 호출은 서버에서만 한다. 클라이언트가 직접 호출하는 외부 API는 Supabase Data API뿐이고, 키는 publishable 키만 쓴다.
+- LLM(Gemini)과 MCP 호출은 서버에서만 한다. 클라이언트가 직접 호출하는 외부 API는 Supabase Auth와 Data API뿐이고, 키는 publishable 키만 쓴다.
 - 비밀값은 `.env.local`에만 둔다. 코드, 로그, 클라이언트 번들에 넣지 않고 커밋하지 않는다. `service_role` 키는 두지 않는다.
 - 대화와 MCP 서버 메타는 Supabase Postgres에 둔다. ORM은 쓰지 않는다. 스키마 변경은 `supabase/migrations`에 남기고 Supabase MCP로 적용한다.
 - MCP HTTP 헤더 비밀값은 브라우저 `localStorage`에만 둔다. DB, 로그, 내보낸 설정에 넣지 않는다.
@@ -42,7 +42,7 @@
 
 ## Project Context
 
-MCP Host이자 Client인 AI 채팅 앱이다. 서버의 Gemini 응답을 스트리밍하고, 대화와 MCP 서버 메타는 Supabase에 둔다. MCP HTTP 헤더 비밀값은 브라우저 `localStorage`에 둔다.
+MCP Host이자 Client인 AI 채팅 앱이다. 이메일로 로그인한 사용자의 Gemini 응답을 스트리밍하고, 대화와 MCP 서버 메타는 그 사용자 소유로 Supabase에 둔다. MCP HTTP 헤더 비밀값은 브라우저 `localStorage`에 둔다.
 
 Tech stack: Next.js 16 App Router, React 19, TypeScript, Tailwind CSS 4, shadcn/ui `base-nova`, Supabase Postgres, pnpm, Turbopack.
 

@@ -34,7 +34,7 @@ export function replaceMessages(
       return {
         ...session,
         messages,
-        title: titleFromMessages(messages),
+        title: keptTitle(session, messages),
         updatedAt: stamp ? Date.now() : session.updatedAt,
       }
     }),
@@ -119,7 +119,7 @@ export function removeMessageIfEmpty(
       return {
         ...session,
         messages,
-        title: titleFromMessages(messages),
+        title: keptTitle(session, messages),
       }
     }),
   }
@@ -131,6 +131,23 @@ export function limitSessions(store: ChatStore): ChatStore {
     ? store.activeId
     : (sessions[0]?.id ?? store.activeId)
   return { activeId, sessions }
+}
+
+export function renameSessionTitle(store: ChatStore, sessionId: string, title: string): ChatStore {
+  const next = title.trim().slice(0, 80)
+  if (!next) return store
+  return {
+    ...store,
+    sessions: store.sessions.map((session) =>
+      session.id === sessionId && session.title !== next ? { ...session, title: next } : session,
+    ),
+  }
+}
+
+function keptTitle(session: ChatSession, messages: ChatMessage[]): string {
+  const previous = titleFromMessages(session.messages)
+  if (session.title === NEW_CHAT_TITLE || session.title === previous) return titleFromMessages(messages)
+  return session.title
 }
 
 export function titleFromMessages(messages: ChatMessage[]): string {

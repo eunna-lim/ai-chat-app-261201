@@ -3,6 +3,7 @@
 import { Menu, Plug } from "lucide-react"
 import Link from "next/link"
 import { useState } from "react"
+import { AccountMenu } from "@/components/auth/account-menu"
 import { Composer } from "@/components/chat/composer"
 import { EmptyThread, NewChatButton, SessionList } from "@/components/chat/session-list"
 import { MessageList } from "@/components/chat/message-list"
@@ -42,6 +43,7 @@ export function ChatScreen({ model }: { model: string }) {
             chat.selectSession(id)
             setListOpen(false)
           }}
+          onRename={chat.renameSession}
           onDelete={chat.removeSession}
           onClose={() => setListOpen(false)}
         />
@@ -71,6 +73,7 @@ export function ChatScreen({ model }: { model: string }) {
             MCP
           </Link>
           <NewChatButton onClick={chat.newChat} />
+          <AccountMenu />
         </header>
         {chat.ready && messages.length > 0 ? (
           <MessageList messages={messages} streaming={chat.streaming} />

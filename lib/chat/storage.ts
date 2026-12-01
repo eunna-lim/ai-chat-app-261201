@@ -69,7 +69,7 @@ export async function loadRemoteChat(): Promise<RemoteChat | null> {
         )
       )
     `),
-    supabase.from("app_state").select("active_session_id").eq("id", "default").maybeSingle(),
+    supabase.from("user_state").select("active_session_id").maybeSingle(),
   ])
   if (sessionsResult.error || stateResult.error) return null
   const rows = (sessionsResult.data ?? []) as RemoteSession[]

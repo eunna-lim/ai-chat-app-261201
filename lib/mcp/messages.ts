@@ -4,6 +4,7 @@ export const MCP_CONNECT_MESSAGE = "서버에 연결하지 못했습니다. 주�
 export const MCP_REQUEST_MESSAGE = "요청을 처리하지 못했습니다. 잠시 후 다시 시도해 주세요."
 export const MCP_IMPORT_MESSAGE = "가져올 설정 형식이 올바르지 않습니다."
 export const MCP_IMPORT_EMPTY_MESSAGE = "가져올 서버가 없습니다."
+export const MCP_AUTH_MESSAGE = "로그인이 필요합니다. 다시 로그인해 주세요."
 
 export const MCP_MESSAGES = [
   MCP_INVALID_MESSAGE,
@@ -12,6 +13,7 @@ export const MCP_MESSAGES = [
   MCP_REQUEST_MESSAGE,
   MCP_IMPORT_MESSAGE,
   MCP_IMPORT_EMPTY_MESSAGE,
+  MCP_AUTH_MESSAGE,
 ] as const
 
 const KNOWN = new Set<string>(MCP_MESSAGES)
